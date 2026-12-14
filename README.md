@@ -12,7 +12,7 @@ they either cancel or are kept together as one combination.
 DUET has two main uses:
 
 1. **Distance-duality (Etherington) test.** For each pair of BAO redshifts it
-   computes $\eta(z_i)/\eta(z_j)$, where $D_L = \eta\,(1+z)^2 D_A$. Both $M$
+   computes $\eta(z_i)/\eta(z_j)$, where $D_L = \eta (1+z)^2 D_A$. Both $M$
    and $r_d$ cancel in the ratio, and any deviation from 1 signals a violation
    of the distance-duality relation.
 2. **Tension between BAO data sets** (e.g. 2D vs 3D BAO). At each redshift it
