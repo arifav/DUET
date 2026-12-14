@@ -8,6 +8,20 @@ version = "0.1.0"
 description = "Model- and calibrator-independent distance-duality and BAO tension tests with SNe Ia as redshift interpolator"
 readme = "README.md"
 requires-python = ">=3.8"
+license = {text = "GPL-3.0-or-later"}
+authors = [
+    {name = "Arianna Favale", email = "afavale@roma2.infn.it"},
+]
+keywords = ["cosmology", "BAO", "supernovae", "distance duality",
+            "Etherington relation", "Gaussian process", "tension"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Physics",
+]
 dependencies = [
     "numpy>=1.20",
     "scipy>=1.7",
@@ -20,6 +34,11 @@ dependencies = [
 [project.optional-dependencies]
 plots = ["getdist>=1.3"]
 dev = ["pytest>=7", "getdist>=1.3"]
+
+[project.urls]
+Homepage = "https://github.com/arifav/DUET"
+Issues = "https://github.com/arifav/DUET/issues"
+Paper = "https://doi.org/10.1016/j.physletb.2024.139027"
 
 [project.scripts]
 duet = "duet.cli:main"
