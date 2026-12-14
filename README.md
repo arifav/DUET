@@ -87,12 +87,12 @@ Each run writes to `outputs/<name>/`:
 The building blocks can also be used from Python (see `examples/quickstart.ipynb`):
 
 ```python
-import duet as bt
-gp  = bt.SNGaussianProcess(z_sn, m_sn, cov_sn)        # Matern-3/2, trained
+import duet
+gp  = duet.SNGaussianProcess(z_sn, m_sn, cov_sn)        # Matern-3/2, trained
 rec = gp.predict(z_bao)                                # mean + full covariance
-eta = bt.eta_ratio(samples, bt.make_pairs(z_bao))      # (n_pairs, N)
-Q   = bt.rd_10M5(samples)
-res = bt.quantify_tension(Q_2d, Q_3d, ("2D", "3D"), likelihood="edgeworth")
+eta = duet.eta_ratio(samples, bt.make_pairs(z_bao))      # (n_pairs, N)
+Q   = duet.rd_10M5(samples)
+res = duet.quantify_tension(Q_2d, Q_3d, ("2D", "3D"), likelihood="edgeworth")
 ```
 
 ## Configuration
@@ -128,14 +128,14 @@ tests/            checks against reference implementations + end-to-end mock run
 
 ## Reproducing published numbers
 
-The configs fix the GP hyperparameters to the values from the original `gapp`
-runs: Pantheon+ (25.680, 0.807) and DES-Y5 (19.851, 1.432). With
-`hyperparameters: null` they are re-trained by maximising the marginal
+The configs fix the GP hyperparameters ([sigma_f, ell]) to the values obtained
+with the optimization of the GP likelihood: e.g. Pantheon+ (25.680, 0.807) and DES-Y5 (19.851, 1.432). With
+`hyperparameters: null` they are re-trained on the data by maximising the GP marginal
 likelihood. Comparing the two is a good first check on the real data.
 
 ## Support
 
-Please note that this version is an on-going version, with a few unfinished features. Use it with care. For any questions or detected bugs, please email me at afavale@roma2.infn.it .
+Please note that this version is an ongoing version, with a few unfinished features. Use it with care. For any questions or detected bugs, please email me at afavale@roma2.infn.it .
 
 
 ## Citation
