@@ -1,0 +1,22 @@
+# outputs of the pipeline
+outputs/
+
+# large or licensed data: see data/README.md
+data/sn/*
+!data/sn/README.md
+data/mock/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# editor lock / temp files
+.~*
+~$*
+*.swp

@@ -1,0 +1,51 @@
+# DES-SN5YR as redshift interpolator, 2D BAO and DESI DR1 3D BAO.
+
+name: desy5
+seed: 2024
+n_samples: 10000
+output_dir: outputs
+
+sn:
+  loader: desy5
+  name: DES-Y5
+  hd_file: data/sn/DES-SN5YR_HD.dat            # comma separated, no header
+  meta_file: data/sn/DES-SN5YR_HD+MetaData.csv # mB_corr taken from here (same row order!)
+  cov_file: data/sn/DES-SN5YR_cov.dat
+  hd_columns: {zHD: 3, MUERR: 6}
+  meta_columns: {mB_corr: 29}
+  add_muerr_to_diagonal: true
+  muerr_cut: 2.0                               # drop SNe with MUERR > 2
+
+gp:
+  kernel: matern32
+  hyperparameters: [19.85094107, 1.43198214]   # from the original gapp run
+
+sn_sampling: independent
+
+# DES-Y5 stops at z ~ 1.1: BAO points above z_max are dropped
+bao:
+  - name: 2D
+    kind: theta
+    file: data/bao/bao_2D_2024.dat
+    layout: rows
+    z_max: 1.0
+  - name: DESI_DR1
+    kind: DA_over_rd
+    file: data/bao/desi_dr1_DA_over_rd.txt
+    layout: columns
+    z_max: 1.0
+
+eta:
+  enabled: true
+  pairs: consecutive
+  bins: 80
+
+tension:
+  enabled: true
+  datasets: [2D, DESI_DR1]
+  likelihood: edgeworth
+  prior_split: [0.015, 0.03]
+  prior_joint: [0.015, 0.03]
+  nwalkers: 20
+  nsteps: 10000
+  processes: 2

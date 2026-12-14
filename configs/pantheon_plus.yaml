@@ -1,0 +1,53 @@
+# Pantheon+ as redshift interpolator, 2D BAO and DESI DR1 3D BAO.
+# Paths are relative to the directory you run `duet` from (the repo root).
+
+name: pantheon_plus
+seed: 2024
+n_samples: 10000
+output_dir: outputs
+
+sn:
+  loader: pantheon_prepared
+  name: Pan+
+  data_file: data/sn/Pan+_data.dat      # rows: zHD, zHEL, m, sigma_m
+  cov_file: data/sn/Pan+_cov.dat
+  layout: rows                          # file written as np.savetxt(f, (zhd, zhel, m, sig))
+  heliocentric_correction: true         # m -> m - 5 log10[(1+zHEL)/(1+zHD)]
+
+gp:
+  kernel: matern32
+  # (sigma_f, l) from the original gapp run. Set to null to re-train.
+  hyperparameters: [25.68003562, 0.80736142]
+
+# 'independent' reproduces separate GP draws for each BAO set;
+# 'correlated' draws m(z) jointly at all BAO redshifts (keeps the SN cross-correlation).
+sn_sampling: independent
+
+bao:
+  - name: 2D
+    kind: theta                         # theta_BAO in degrees
+    file: data/bao/bao_2D_2024.dat
+    layout: rows
+  - name: DESI_DR1
+    kind: DA_over_rd
+    file: data/bao/desi_dr1_DA_over_rd.txt
+    layout: columns
+
+eta:
+  enabled: true
+  pairs: consecutive                    # consecutive | reference | all
+  bins: 80
+  level: 0.68
+
+rd10M5:
+  bins: 80
+
+tension:
+  enabled: true
+  datasets: [2D, DESI_DR1]
+  likelihood: edgeworth                 # edgeworth | gaussian
+  prior_split: [0.015, 0.03]
+  prior_joint: [0.018, 0.03]
+  nwalkers: 20
+  nsteps: 10000
+  processes: 2

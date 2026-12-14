@@ -1,0 +1,8 @@
+# DESI DR1 transverse BAO converted to D_A/r_d = D_M/[r_d (1+z)]
+
+# z      D_A/r_d   sigma
+0.51     9.02      0.17
+0.71     9.85      0.19
+0.93     11.25     0.16
+1.32     11.98     0.30
+2.33     11.92     0.29

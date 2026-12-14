@@ -1,0 +1,35 @@
+# Quick end-to-end check on mock data:
+#   duet mock data/mock            (or with --rd-shift 0.05 to inject a tension)
+#   duet run configs/mock.yaml
+name: mock
+seed: 1
+n_samples: 5000
+output_dir: outputs
+
+sn:
+  loader: pantheon_prepared
+  name: mock SN
+  data_file: data/mock/sn_data.txt
+  cov_file: data/mock/sn_cov.npy
+  layout: columns
+
+gp:
+  kernel: matern32
+  hyperparameters: null        # trained on the mock SNe
+
+bao:
+  - name: 2D
+    kind: theta
+    file: data/mock/bao_2d_theta.txt
+  - name: 3D
+    kind: DA_over_rd
+    file: data/mock/bao_3d_DA_rd.txt
+
+tension:
+  enabled: true
+  datasets: [2D, 3D]
+  likelihood: edgeworth
+  prior_split: [0.01, 0.04]
+  prior_joint: [0.01, 0.04]
+  nsteps: 3000
+  processes: 1

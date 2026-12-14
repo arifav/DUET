@@ -1,0 +1,30 @@
+# Pantheon+ as redshift interpolator with DESI DR1 3D BAO only
+# (distance-duality test; the tension needs two BAO sets).
+name: pantheon_desi
+seed: 2024
+n_samples: 10000
+output_dir: outputs
+
+sn:
+  loader: pantheon_prepared
+  name: Pan+
+  data_file: data/sn/Pan+_data.dat       # add .gz if you compressed it
+  cov_file: data/sn/Pan+_cov.dat
+  layout: rows
+  heliocentric_correction: true
+
+gp:
+  kernel: matern32
+  hyperparameters: [25.68003562, 0.80736142]
+
+bao:
+  - name: DESI_DR1
+    kind: DA_over_rd
+    file: data/bao/desi_dr1_DA_over_rd.txt
+    layout: columns
+
+eta:
+  pairs: consecutive
+
+tension:
+  enabled: false        # needs two BAO sets; this run only checks the 3D case
